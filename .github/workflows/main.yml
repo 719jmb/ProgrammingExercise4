@@ -1,0 +1,24 @@
+name: Build Windows EXE
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build login module
+        run: g++ -std=c++17 -O2 -static -o LoginModule.exe main.cpp
+
+      - name: Build flaws demo
+        run: g++ -std=c++17 -O2 -static -o flawsdemo.exe flawsdemo.cpp
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            LoginModule.exe
+            flawsdemo.exe
